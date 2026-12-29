@@ -1,0 +1,9 @@
+# Only the source code goes into the image. Everything is left out, except these two folders.
+*
+!backend/
+!frontend/
+
+**/.env
+**/node_modules/
+**/target/
+**/dist/

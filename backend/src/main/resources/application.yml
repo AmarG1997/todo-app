@@ -1,0 +1,32 @@
+# Every ${NAME} is an environment variable. The value after ":" is used when it is missing.
+server:
+  port: ${PORT:8080}
+  tomcat:
+    threads:
+      # One person uses the app. Fewer threads need less memory.
+      max: 20
+
+spring:
+  application:
+    name: todo-app
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      # Hibernate only checks the tables. Flyway creates and changes them.
+      ddl-auto: validate
+    # Close the database connection before the answer is sent, not after it.
+    open-in-view: false
+  jackson:
+    datatype:
+      enum:
+        # Refuse a number where a word such as HIGH belongs.
+        fail-on-numbers-for-enums: true
+
+app:
+  # The time zone that decides which day is "today".
+  time-zone: ${APP_TIME_ZONE:Asia/Kolkata}

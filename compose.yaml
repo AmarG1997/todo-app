@@ -1,0 +1,75 @@
+# Starts the app and its database: docker compose up --build
+# "127.0.0.1" means that only this Mac can open the ports.
+name: todo-app
+
+# Keeps at most 30 MB of log for each container. The oldest lines go first.
+x-logging: &small-log
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  app:
+    build: .
+    image: todo-app
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    environment:
+      PORT: 8080
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:?Put DB_NAME in the .env file}
+      DB_USER: ${DB_USER:?Put DB_USER in the .env file}
+      DB_PASSWORD: ${DB_PASSWORD:?Put DB_PASSWORD in the .env file}
+      APP_TIME_ZONE: ${APP_TIME_ZONE:-Asia/Kolkata}
+      # Writes one line for each request to the log: address, status and time in microseconds.
+      SERVER_TOMCAT_ACCESSLOG_ENABLED: "true"
+      SERVER_TOMCAT_ACCESSLOG_PATTERN: "REQUEST %m %U%q %s %D us"
+      SERVER_TOMCAT_ACCESSLOG_BUFFERED: "false"
+      # These four send the lines to the log of the container instead of a file.
+      SERVER_TOMCAT_ACCESSLOG_DIRECTORY: /dev
+      SERVER_TOMCAT_ACCESSLOG_PREFIX: stdout
+      SERVER_TOMCAT_ACCESSLOG_SUFFIX: ""
+      SERVER_TOMCAT_ACCESSLOG_FILE_DATE_FORMAT: ""
+    logging: *small-log
+    healthcheck:
+      # This address also needs the database. "?health-check" marks these requests in the log.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/summary?health-check"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    mem_limit: 384m
+    memswap_limit: 384m
+    # Long enough to save the waiting events before the app stops.
+    stop_grace_period: 20s
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:18-alpine
+    # PostgreSQL normally plans for a bigger computer. These values fit into 128 MB.
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=20"]
+    ports:
+      - "127.0.0.1:5434:5432"
+    environment:
+      POSTGRES_DB: ${DB_NAME:?Put DB_NAME in the .env file}
+      POSTGRES_USER: ${DB_USER:?Put DB_USER in the .env file}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Put DB_PASSWORD in the .env file}
+    logging: *small-log
+    mem_limit: 128m
+    memswap_limit: 128m
+    volumes:
+      # From version 18 on, PostgreSQL keeps its data in a folder below this one.
+      - database-data:/var/lib/postgresql
+    healthcheck:
+      # With "-h", the check waits until the first setup of the database is finished too.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  database-data:

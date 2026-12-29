@@ -1,0 +1,253 @@
+{
+  "stage": "code-generation",
+  "upstream_ids": [
+    "FR1.1",
+    "FR1.2",
+    "FR1.3",
+    "FR1.4",
+    "FR1.5",
+    "FR1.6",
+    "FR1.7",
+    "FR2.1",
+    "FR2.2",
+    "FR2.3",
+    "FR3.1",
+    "FR3.2",
+    "FR3.3",
+    "FR3.4",
+    "FR4.1",
+    "FR5.1",
+    "FR5.2",
+    "FR6.1",
+    "FR6.2",
+    "FR7.1",
+    "FR7.2",
+    "FR7.3",
+    "FR8.1",
+    "FR8.2",
+    "FR9.1",
+    "FR10.1",
+    "FR10.2",
+    "FR10.3",
+    "FR10.4",
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8",
+    "NFR9",
+    "NFR10",
+    "NFR11",
+    "NFR12"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.1",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/controller/TaskControllerTest.java"
+    },
+    {
+      "id": "FR1.2",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/service/TaskServiceTest.java"
+    },
+    {
+      "id": "FR1.3",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/service/TaskServiceTest.java"
+    },
+    {
+      "id": "FR1.4",
+      "status": "OK",
+      "target": "frontend/src/components/TaskCard.test.jsx"
+    },
+    {
+      "id": "FR1.5",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/controller/TaskControllerTest.java"
+    },
+    {
+      "id": "FR1.6",
+      "status": "OK",
+      "target": "frontend/src/utils/filterTasks.test.js"
+    },
+    {
+      "id": "FR1.7",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/repository/TaskRepositoryIT.java"
+    },
+    {
+      "id": "FR2.1",
+      "status": "OK",
+      "target": "backend/src/main/resources/db/migration/V1__create_tasks_and_activity_events.sql"
+    },
+    {
+      "id": "FR2.2",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/model/StatusTest.java"
+    },
+    {
+      "id": "FR2.3",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/service/TaskServiceTest.java"
+    },
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/dto/TaskRequestTest.java"
+    },
+    {
+      "id": "FR3.2",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/controller/TaskControllerTest.java"
+    },
+    {
+      "id": "FR3.3",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/controller/TaskControllerTest.java"
+    },
+    {
+      "id": "FR3.4",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/controller/TaskControllerTest.java"
+    },
+    {
+      "id": "FR4.1",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/service/TaskSummaryTest.java"
+    },
+    {
+      "id": "FR5.1",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/service/OverdueCheckerTest.java"
+    },
+    {
+      "id": "FR5.2",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/service/OverdueCheckerTest.java"
+    },
+    {
+      "id": "FR6.1",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/service/ActivityLogTest.java"
+    },
+    {
+      "id": "FR6.2",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/service/ActivityLogTest.java"
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/controller/SummaryControllerTest.java"
+    },
+    {
+      "id": "FR7.2",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/repository/ActivityRepositoryIT.java"
+    },
+    {
+      "id": "FR7.3",
+      "status": "OK",
+      "target": "frontend/src/pages/SummaryPage.test.jsx"
+    },
+    {
+      "id": "FR8.1",
+      "status": "OK",
+      "target": "compose.yaml"
+    },
+    {
+      "id": "FR8.2",
+      "status": "OK",
+      "target": "compose.yaml"
+    },
+    {
+      "id": "FR9.1",
+      "status": "OK",
+      "target": "Dockerfile"
+    },
+    {
+      "id": "FR10.1",
+      "status": "OK",
+      "target": "frontend/src/pages/TasksPage.test.jsx"
+    },
+    {
+      "id": "FR10.2",
+      "status": "OK",
+      "target": "frontend/src/pages/TasksPage.test.jsx"
+    },
+    {
+      "id": "FR10.3",
+      "status": "OK",
+      "target": "frontend/src/components/App.test.jsx"
+    },
+    {
+      "id": "FR10.4",
+      "status": "OK",
+      "target": "frontend/vite.config.js"
+    },
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "compose.yaml"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "backend/src/main/resources/application.yml"
+    },
+    {
+      "id": "NFR3",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/repository/ActivityRepositoryIT.java"
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/service/ActivityLogTest.java"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/repository/TaskRepositoryIT.java"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "backend/src/main/java/com/todoapp/repository/TaskRepository.java"
+    },
+    {
+      "id": "NFR7",
+      "status": "OK",
+      "target": "backend/src/main/java/com/todoapp/service/TaskService.java"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "backend/src/main/java/com/todoapp/exception/GlobalExceptionHandler.java"
+    },
+    {
+      "id": "NFR9",
+      "status": "OK",
+      "target": "backend/src/test/java/com/todoapp/repository/TaskRepositoryIT.java"
+    },
+    {
+      "id": "NFR10",
+      "status": "OK",
+      "target": "backend/pom.xml"
+    },
+    {
+      "id": "NFR11",
+      "status": "OK",
+      "target": "frontend/eslint.config.js"
+    },
+    {
+      "id": "NFR12",
+      "status": "OK",
+      "target": "README.md"
+    }
+  ]
+}
